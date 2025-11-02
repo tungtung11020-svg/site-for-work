@@ -1,0 +1,12 @@
+{
+  "name": "site-for-work",
+  "version": "1.0.0",
+  "description": "Marketing site for work",
+  "scripts": {
+    "build": "tsc",
+    "type-check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.2"
+  }
+}

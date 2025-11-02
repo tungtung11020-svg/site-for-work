@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Профессиональные решения для вашего бизнеса">
+  <title>Главная | Site for Work</title>
+  <link rel="stylesheet" href="./public/styles/main.css">
+  <link rel="stylesheet" href="./public/styles/home.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-container">
+      <a href="index.html" class="logo">Site for Work</a>
+      <nav class="nav">
+        <a href="index.html" class="active" aria-current="page">Главная</a>
+        <a href="services.html">Услуги</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <section class="hero">
+      <div class="hero__capsules" aria-hidden="true">
+        <div class="hero__capsule hero__capsule--1"></div>
+        <div class="hero__capsule hero__capsule--2"></div>
+        <div class="hero__capsule hero__capsule--3"></div>
+      </div>
+
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <div class="hero__eyebrow">Ваш успех начинается здесь</div>
+          <h1 class="hero__heading">Инновационные решения для современного бизнеса</h1>
+          <p class="hero__description">
+            Мы создаём профессиональные цифровые решения, которые помогут вашему бизнесу расти и достигать новых высот в современном мире технологий.
+          </p>
+          <div class="hero__actions">
+            <a href="services.html" class="button button--primary">Исследовать</a>
+          </div>
+        </div>
+
+        <div class="hero__visual">
+          <div class="laptop">
+            <div class="laptop__lid">
+              <div class="laptop__screen">
+                <svg class="hero-svg" viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="gradient1" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" style="stop-color:rgba(99,102,241,0.3);stop-opacity:1" />
+                      <stop offset="100%" style="stop-color:rgba(14,165,233,0.2);stop-opacity:1" />
+                    </linearGradient>
+                    <linearGradient id="gradient2" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" style="stop-color:rgba(236,72,153,0.25);stop-opacity:1" />
+                      <stop offset="100%" style="stop-color:rgba(99,102,241,0.25);stop-opacity:1" />
+                    </linearGradient>
+                  </defs>
+
+                  <rect class="hero-svg__bar hero-svg__bar--primary" x="20" y="30" width="280" height="60" rx="8" fill="url(#gradient1)" />
+                  <rect class="hero-svg__card hero-svg__card--left" x="20" y="100" width="140" height="40" rx="6" fill="url(#gradient2)" />
+                  <rect class="hero-svg__card hero-svg__card--right" x="170" y="100" width="130" height="40" rx="6" fill="url(#gradient1)" />
+
+                  <circle class="hero-svg__dot hero-svg__dot--1" cx="40" cy="160" r="12" fill="rgba(99,102,241,0.4)" />
+                  <circle class="hero-svg__dot hero-svg__dot--2" cx="80" cy="160" r="12" fill="rgba(236,72,153,0.4)" />
+                  <circle class="hero-svg__dot hero-svg__dot--3" cx="120" cy="160" r="12" fill="rgba(56,189,248,0.4)" />
+                </svg>
+              </div>
+            </div>
+            <div class="laptop__base"></div>
+            <div class="laptop__card">
+              <div class="laptop__card-title">Результат</div>
+              <div class="laptop__card-value">+250%</div>
+              <div class="laptop__card-sub">Рост эффективности</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./public/scripts/main.js"></script>
+</body>
+</html>
