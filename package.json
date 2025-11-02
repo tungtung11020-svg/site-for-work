@@ -1,0 +1,23 @@
+{
+  "name": "site-for-work",
+  "version": "0.1.0",
+  "description": "Inclusive marketing site for enterprise digital workplace engagements.",
+  "type": "module",
+  "scripts": {
+    "dev": "lite-server",
+    "start": "lite-server",
+    "preview": "lite-server"
+  },
+  "keywords": ["accessibility", "design-system", "marketing-site"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "lite-server": "^2.6.1"
+  },
+  "browserslist": [
+    "last 2 Chrome versions",
+    "last 2 Firefox versions",
+    "last 2 Safari major versions",
+    "last 2 Edge versions"
+  ]
+}
