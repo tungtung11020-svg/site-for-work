@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Motion System Examples</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <style>
+        .examples-container {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section {
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: #51d1ff;
+        }
+
+        .section-description {
+            font-size: 1rem;
+            margin-bottom: 2rem;
+            color: rgba(231, 236, 255, 0.82);
+            line-height: 1.6;
+        }
+
+        .example-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .example-item {
+            padding: 2rem;
+            background: rgba(24, 34, 55, 0.75);
+            border: 1px solid rgba(84, 110, 169, 0.35);
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .example-label {
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            color: rgba(231, 236, 255, 0.75);
+        }
+
+        .demo-button {
+            background: linear-gradient(135deg, #4f7eff, #51d1ff);
+            color: #0b0f22;
+            font-weight: 600;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 999px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .demo-button-secondary {
+            background: rgba(80, 108, 156, 0.22);
+            color: rgba(231, 236, 255, 0.86);
+            border: 1px solid rgba(121, 145, 194, 0.45);
+            padding: 1rem 2rem;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .code-snippet {
+            background: rgba(12, 16, 28, 0.9);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            color: #a8c5ff;
+            overflow-x: auto;
+        }
+
+        .accessibility-notice {
+            background: rgba(81, 209, 255, 0.15);
+            border: 1px solid rgba(81, 209, 255, 0.4);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 3rem;
+        }
+
+        .accessibility-notice h3 {
+            margin-top: 0;
+            color: #51d1ff;
+        }
+    </style>
+</head>
+<body>
+    <div class="examples-container">
+        <h1 class="fade-in-up">Motion System Examples</h1>
+        
+        <div class="accessibility-notice fade-in-up-delay-1">
+            <h3>Accessibility First</h3>
+            <p>
+                All animations on this page respect <code>prefers-reduced-motion</code>. 
+                Enable reduced motion in your system settings to see animations gracefully 
+                degrade or disable completely.
+            </p>
+        </div>
+
+        <section class="section fade-in-up-delay-2">
+            <h2 class="section-title">1. Fade + Y Offset Entrance</h2>
+            <p class="section-description">
+                Elements fade in while translating vertically, creating smooth entrance effects.
+                Duration: 200–300ms with decelerate easing.
+            </p>
+            <div class="example-grid">
+                <div class="example-item fade-in-up">
+                    <div style="font-size: 2rem;">↑</div>
+                    <div class="example-label">fade-in-up</div>
+                    <div class="code-snippet">class="fade-in-up"</div>
+                </div>
+                <div class="example-item fade-in-up-fast">
+                    <div style="font-size: 2rem;">↑</div>
+                    <div class="example-label">fade-in-up-fast (200ms)</div>
+                    <div class="code-snippet">class="fade-in-up-fast"</div>
+                </div>
+                <div class="example-item fade-in-down">
+                    <div style="font-size: 2rem;">↓</div>
+                    <div class="example-label">fade-in-down</div>
+                    <div class="code-snippet">class="fade-in-down"</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section fade-in-up-delay-3">
+            <h2 class="section-title">2. Staggered Entrance</h2>
+            <p class="section-description">
+                Sequential animations with incremental delays (100ms steps) for cascading effects.
+            </p>
+            <div class="example-grid">
+                <div class="example-item fade-in-up-delay-1">
+                    <div style="font-size: 1.5rem;">1</div>
+                    <div class="example-label">delay-1 (100ms)</div>
+                </div>
+                <div class="example-item fade-in-up-delay-2">
+                    <div style="font-size: 1.5rem;">2</div>
+                    <div class="example-label">delay-2 (200ms)</div>
+                </div>
+                <div class="example-item fade-in-up-delay-3">
+                    <div style="font-size: 1.5rem;">3</div>
+                    <div class="example-label">delay-3 (300ms)</div>
+                </div>
+                <div class="example-item fade-in-up-delay-4">
+                    <div style="font-size: 1.5rem;">4</div>
+                    <div class="example-label">delay-4 (400ms)</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section fade-in-up-delay-3">
+            <h2 class="section-title">3. Hover Micro-interactions</h2>
+            <p class="section-description">
+                Subtle feedback on hover including opacity changes, inner highlights, and parallax effects.
+                Transition duration: 200–250ms with standard easing.
+            </p>
+            <div class="example-grid">
+                <div class="example-item hover-opacity">
+                    <div style="font-size: 2rem;">◐</div>
+                    <div class="example-label">Hover Opacity</div>
+                    <div class="code-snippet">class="hover-opacity"</div>
+                </div>
+                <div class="example-item hover-highlight">
+                    <div style="font-size: 2rem;">✦</div>
+                    <div class="example-label">Inner Highlight</div>
+                    <div class="code-snippet">class="hover-highlight"</div>
+                </div>
+                <div class="example-item hover-glow">
+                    <div style="font-size: 2rem;">◈</div>
+                    <div class="example-label">Parallax Glow</div>
+                    <div class="code-snippet">class="hover-glow"</div>
+                </div>
+                <div class="example-item hover-lift">
+                    <div style="font-size: 2rem;">⬆</div>
+                    <div class="example-label">Hover Lift</div>
+                    <div class="code-snippet">class="hover-lift"</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section fade-in-up-delay-4">
+            <h2 class="section-title">4. Button Press Feedback</h2>
+            <p class="section-description">
+                Tactile feedback when pressing interactive elements. Duration: 200ms fast response.
+            </p>
+            <div class="example-grid">
+                <div class="example-item">
+                    <button class="demo-button btn-press">
+                        Scale Press
+                    </button>
+                    <div class="code-snippet">class="btn-press"</div>
+                </div>
+                <div class="example-item">
+                    <button class="demo-button-secondary btn-press-lift">
+                        Lift Press
+                    </button>
+                    <div class="code-snippet">class="btn-press-lift"</div>
+                </div>
+                <div class="example-item">
+                    <button class="demo-button interactive-btn">
+                        Combined Effects
+                    </button>
+                    <div class="code-snippet">class="interactive-btn"</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section fade-in-up-delay-5">
+            <h2 class="section-title">5. Interactive Cards</h2>
+            <p class="section-description">
+                Combined hover effects optimized for card components with glow and lift.
+            </p>
+            <div class="example-grid">
+                <div class="example-item interactive-card">
+                    <div style="font-size: 2rem;">📄</div>
+                    <div class="example-label">Interactive Card</div>
+                    <div class="code-snippet">class="interactive-card"</div>
+                </div>
+                <div class="example-item interactive-card">
+                    <div style="font-size: 2rem;">🎨</div>
+                    <div class="example-label">With Glow & Lift</div>
+                    <div class="code-snippet">Hover to see effect</div>
+                </div>
+                <div class="example-item interactive-card">
+                    <div style="font-size: 2rem;">⚡</div>
+                    <div class="example-label">Cursor: Pointer</div>
+                    <div class="code-snippet">Clickable feedback</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section fade-in-up-delay-6">
+            <h2 class="section-title">Testing Reduced Motion</h2>
+            <div style="background: rgba(24, 34, 55, 0.75); padding: 2rem; border-radius: 16px; border: 1px solid rgba(84, 110, 169, 0.35);">
+                <p><strong>To test accessibility:</strong></p>
+                <ul style="line-height: 1.8; color: rgba(231, 236, 255, 0.82);">
+                    <li><strong>macOS:</strong> System Preferences → Accessibility → Display → Reduce motion</li>
+                    <li><strong>Windows:</strong> Settings → Ease of Access → Display → Show animations (turn off)</li>
+                    <li><strong>Chrome DevTools:</strong> Rendering tab → Emulate CSS media feature "prefers-reduced-motion"</li>
+                    <li><strong>Firefox:</strong> about:config → set ui.prefersReducedMotion to 1</li>
+                </ul>
+                <p style="margin-top: 1.5rem; color: #51d1ff;">
+                    When reduced motion is enabled, entrance animations are removed,
+                    transforms are disabled, and opacity changes replace motion effects.
+                </p>
+            </div>
+        </section>
+
+        <footer style="margin-top: 4rem; text-align: center; color: rgba(231, 236, 255, 0.6);">
+            <p>View <a href="index.html" style="color: #51d1ff;">main demo</a> | Read <a href="MOTION_SYSTEM.md" style="color: #51d1ff;">documentation</a></p>
+        </footer>
+    </div>
+</body>
+</html>
