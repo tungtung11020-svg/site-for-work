@@ -1,0 +1,16 @@
+.DS_Store
+.venv/
+venv/
+node_modules/
+*.log
+.env
+.env.local
+dist/
+build/
+.cache/
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+*.iml
