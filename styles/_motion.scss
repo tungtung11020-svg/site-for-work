@@ -1,0 +1,260 @@
+// Motion System - Animation Utilities and Mixins
+// Defines reusable animations with accessibility support
+
+// Animation Variables
+$motion-duration-fast: 200ms;
+$motion-duration-normal: 250ms;
+$motion-duration-slow: 300ms;
+
+$motion-easing-standard: cubic-bezier(0.4, 0.0, 0.2, 1);
+$motion-easing-decelerate: cubic-bezier(0.0, 0.0, 0.2, 1);
+$motion-easing-accelerate: cubic-bezier(0.4, 0.0, 1, 1);
+
+// Fade + Y Offset Entrance Animation
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Mixin: Fade + Y Offset Entrance
+@mixin fade-in-up($duration: $motion-duration-normal, $delay: 0s) {
+  animation: fadeInUp $duration $motion-easing-decelerate $delay both;
+  
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@mixin fade-in-down($duration: $motion-duration-normal, $delay: 0s) {
+  animation: fadeInDown $duration $motion-easing-decelerate $delay both;
+  
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+// Mixin: Hover Micro-interactions
+@mixin hover-opacity($opacity: 0.8) {
+  transition: opacity $motion-duration-fast $motion-easing-standard;
+  
+  &:hover,
+  &:focus-visible {
+    opacity: $opacity;
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &:hover,
+    &:focus-visible {
+      opacity: 1;
+    }
+  }
+}
+
+@mixin hover-inner-highlight($color: rgba(255, 255, 255, 0.1)) {
+  position: relative;
+  overflow: hidden;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: $color;
+    opacity: 0;
+    transition: opacity $motion-duration-normal $motion-easing-standard;
+    pointer-events: none;
+  }
+  
+  &:hover::before,
+  &:focus-visible::before {
+    opacity: 1;
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    &::before {
+      transition: none;
+    }
+  }
+}
+
+@mixin hover-subtle-parallax-glow(
+  $glow-color: rgba(255, 255, 255, 0.5),
+  $lift: -2px
+) {
+  transition: 
+    transform $motion-duration-normal $motion-easing-standard,
+    box-shadow $motion-duration-normal $motion-easing-standard;
+  
+  &:hover,
+  &:focus-visible {
+    transform: translateY($lift);
+    box-shadow: 0 4px 12px $glow-color;
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    
+    &:hover,
+    &:focus-visible {
+      transform: none;
+      box-shadow: 0 2px 6px $glow-color;
+    }
+  }
+}
+
+@mixin hover-lift($lift: -4px) {
+  transition: transform $motion-duration-normal $motion-easing-standard;
+  
+  &:hover,
+  &:focus-visible {
+    transform: translateY($lift);
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    
+    &:hover,
+    &:focus-visible {
+      transform: none;
+    }
+  }
+}
+
+// Mixin: Button Press Feedback
+@mixin button-press($scale: 0.95) {
+  transition: transform $motion-duration-fast $motion-easing-standard;
+  
+  &:active {
+    transform: scale($scale);
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    
+    &:active {
+      transform: none;
+      opacity: 0.7;
+    }
+  }
+}
+
+@mixin button-press-lift($press-depth: 2px) {
+  transition: 
+    transform $motion-duration-fast $motion-easing-standard,
+    box-shadow $motion-duration-fast $motion-easing-standard;
+  
+  &:active {
+    transform: translateY($press-depth);
+    box-shadow: none;
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    
+    &:active {
+      transform: none;
+      opacity: 0.7;
+    }
+  }
+}
+
+// Utility Classes
+.fade-in-up {
+  @include fade-in-up();
+}
+
+.fade-in-up-fast {
+  @include fade-in-up($motion-duration-fast);
+}
+
+.fade-in-up-slow {
+  @include fade-in-up($motion-duration-slow);
+}
+
+.fade-in-down {
+  @include fade-in-down();
+}
+
+// Staggered entrance animations
+@for $i from 1 through 6 {
+  .fade-in-up-delay-#{$i} {
+    @include fade-in-up($motion-duration-normal, #{$i * 100}ms);
+  }
+}
+
+// Hover utilities
+.hover-opacity {
+  @include hover-opacity();
+}
+
+.hover-highlight {
+  @include hover-inner-highlight();
+}
+
+.hover-glow {
+  @include hover-subtle-parallax-glow();
+}
+
+.hover-lift {
+  @include hover-lift();
+}
+
+// Button press utilities
+.btn-press {
+  @include button-press();
+}
+
+.btn-press-lift {
+  @include button-press-lift();
+}
+
+// Combined button interaction (common pattern)
+.interactive-btn {
+  @include hover-inner-highlight();
+  @include hover-opacity(0.92);
+  @include button-press();
+}
+
+.interactive-card {
+  @include hover-subtle-parallax-glow();
+  @include hover-inner-highlight(rgba(255, 255, 255, 0.08));
+  @include hover-opacity(0.95);
+  cursor: pointer;
+}
+
+// Accessibility: Disable all animations when reduced motion is preferred
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
