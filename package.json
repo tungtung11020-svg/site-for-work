@@ -1,0 +1,33 @@
+{
+  "name": "site-for-work",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "lint": "npm run lint:ts && npm run lint:style",
+    "lint:ts": "eslint . --ext .ts --max-warnings=0",
+    "lint:ts:fix": "npm run lint:ts -- --fix",
+    "lint:style": "stylelint \"src/**/*.scss\"",
+    "lint:style:fix": "npm run lint:style -- --fix",
+    "lint:fix": "npm run lint:ts:fix && npm run lint:style:fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.30",
+    "@typescript-eslint/eslint-plugin": "^6.21.0",
+    "@typescript-eslint/parser": "^6.21.0",
+    "eslint": "^8.56.0",
+    "eslint-config-prettier": "^9.1.0",
+    "prettier": "^3.2.5",
+    "sass": "^1.70.0",
+    "stylelint": "^16.2.1",
+    "stylelint-config-prettier-scss": "^1.0.0",
+    "stylelint-config-standard-scss": "^13.0.0",
+    "typescript": "^5.3.3",
+    "vite": "^5.1.0"
+  }
+}
