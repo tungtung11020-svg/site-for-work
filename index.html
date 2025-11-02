@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Inclusive digital workplace site" />
+    <title>Site for Work · Inclusive Digital Workplace</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="scripts.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header" role="banner">
+      <div class="container header-content">
+        <a class="brand" href="#overview" aria-label="Site for Work home">
+          Site for Work
+        </a>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="primary-navigation"
+        >
+          <span class="nav-toggle__icon" aria-hidden="true"></span>
+          <span class="nav-toggle__text">Menu</span>
+        </button>
+
+        <nav
+          id="primary-navigation"
+          class="primary-navigation"
+          aria-label="Primary navigation"
+        >
+          <ul>
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#approach">Approach</a></li>
+            <li><a href="#case-studies">Case Studies</a></li>
+            <li><a href="#insights">Insights</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <a class="header-cta btn btn-primary" href="#contact">
+          Book a consultation
+        </a>
+      </div>
+    </header>
+
+    <main id="main-content" class="site-main" tabindex="-1">
+      <section id="overview" class="section hero" aria-labelledby="overview-heading">
+        <div class="container hero-layout">
+          <div class="hero-content glass-card">
+            <p class="eyebrow">Enterprise-grade transformation</p>
+            <h1 id="overview-heading">Inclusive experiences for modern teams</h1>
+            <p class="lead">
+              We help distributed organisations design thoughtful digital workplaces that
+              are delightful, accessible, and incredibly fast to ship.
+            </p>
+            <div class="button-row" role="group" aria-label="Primary engagements">
+              <a class="btn btn-primary" href="#contact">Start a project</a>
+              <a class="btn btn-secondary" href="#case-studies">See our work</a>
+            </div>
+            <dl class="metrics" aria-label="Impact metrics">
+              <div class="metric">
+                <dt>98%</dt>
+                <dd>Task success rate in usability tests for key journeys</dd>
+              </div>
+              <div class="metric">
+                <dt>12x</dt>
+                <dd>Faster release cadence after design system adoption</dd>
+              </div>
+              <div class="metric">
+                <dt>0</dt>
+                <dd>Outstanding accessibility regressions across 9 audits</dd>
+              </div>
+            </dl>
+          </div>
+
+          <figure class="hero-visual glass-card" aria-labelledby="hero-visual-caption">
+            <figcaption id="hero-visual-caption">
+              Real-time dashboards, AI copilots, and reusable UI kits delivered with inclusive practises.
+            </figcaption>
+            <div class="hero-visual__grid" role="presentation">
+              <div class="hero-visual__panel">
+                <h2>Operational Signals</h2>
+                <p>Live heatmaps of adoption, uptime, and sentiment.</p>
+              </div>
+              <div class="hero-visual__panel">
+                <h2>Accessibility Score</h2>
+                <p>WCAG AA+ baseline with automated and manual QA.</p>
+              </div>
+              <div class="hero-visual__panel">
+                <h2>Design Tokens</h2>
+                <p>Platform-agnostic tokens for web, desktop, and mobile.</p>
+              </div>
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <section id="services" class="section" aria-labelledby="services-heading">
+        <div class="container">
+          <p class="eyebrow">Services</p>
+          <h2 id="services-heading">Where we partner</h2>
+          <div class="card-grid">
+            <article class="glass-card" aria-labelledby="design-systems">
+              <h3 id="design-systems">Design systems &amp; UI kits</h3>
+              <p>
+                Scale design language across product lines with semantic tokens, responsive
+                components, and documentation that ships with engineers in mind.
+              </p>
+              <ul>
+                <li>Inclusive component libraries</li>
+                <li>Cross-platform implementation plans</li>
+                <li>Design QA pipelines</li>
+              </ul>
+            </article>
+            <article class="glass-card" aria-labelledby="enterprise-apps">
+              <h3 id="enterprise-apps">Enterprise product UX</h3>
+              <p>
+                Optimise flows for complex roles with actionable dashboards, guided authoring,
+                and measurable success criteria.
+              </p>
+              <ul>
+                <li>Heuristic and task-based audits</li>
+                <li>Information architecture sprints</li>
+                <li>Research-backed iteration</li>
+              </ul>
+            </article>
+            <article class="glass-card" aria-labelledby="change-management">
+              <h3 id="change-management">Change enablement &amp; training</h3>
+              <p>
+                Partner with enablement teams to build launch collateral, live training, and
+                adoption campaigns for distributed cohorts.
+              </p>
+              <ul>
+                <li>Learning pathways</li>
+                <li>Inclusive content strategy</li>
+                <li>Rollout and communication kits</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="approach" class="section" aria-labelledby="approach-heading">
+        <div class="container approach">
+          <div class="approach-copy glass-card">
+            <p class="eyebrow">Our approach</p>
+            <h2 id="approach-heading">Every engagement starts with listening</h2>
+            <p>
+              We shape roadmaps around real teams. From the first interviews to the last release,
+              we pair with stakeholders to ensure every decision is measurable and inclusive.
+            </p>
+            <ol>
+              <li>
+                <span>Discovery labs</span>
+                <p>Inclusive research with employees, partners, and customers.</p>
+              </li>
+              <li>
+                <span>Rapid experimentation</span>
+                <p>Lo-fi prototypes, moderated tests, and integrated feedback loops.</p>
+              </li>
+              <li>
+                <span>Operational readiness</span>
+                <p>Rollout playbooks, enablement, and change management support.</p>
+              </li>
+            </ol>
+          </div>
+          <aside class="approach-aside glass-card" aria-labelledby="accessibility-promise">
+            <h3 id="accessibility-promise">Accessibility promise</h3>
+            <p>
+              Inclusive design is non-negotiable. We audit against WCAG 2.2 AA, ensure
+              accessible focus states, respect reduced motion, and document assistive tech
+              workflows for every launch.
+            </p>
+            <ul>
+              <li>Skip links, semantic landmarks, and headings</li>
+              <li>AA contrast for glass surfaces and overlays</li>
+              <li>Screen reader acceptance criteria for each flow</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <section id="case-studies" class="section" aria-labelledby="case-heading">
+        <div class="container">
+          <p class="eyebrow">Case studies</p>
+          <h2 id="case-heading">Outcomes we have delivered</h2>
+          <div class="card-grid studies">
+            <article class="glass-card" aria-labelledby="case-one">
+              <h3 id="case-one">Global HR platform</h3>
+              <p>
+                Reduced onboarding time by 42% with guided authoring, adaptive help, and
+                analytics for people leaders.
+              </p>
+              <dl>
+                <div>
+                  <dt>Accessibility baseline</dt>
+                  <dd>WCAG 2.1 AA → 2.2 AA compliance</dd>
+                </div>
+                <div>
+                  <dt>Delivery</dt>
+                  <dd>12 weeks from discovery to pilot</dd>
+                </div>
+              </dl>
+            </article>
+            <article class="glass-card" aria-labelledby="case-two">
+              <h3 id="case-two">Operations nerve centre</h3>
+              <p>
+                Built a mission control for support agents with real-time status, service-level
+                alerts, and automation triggers.
+              </p>
+              <dl>
+                <div>
+                  <dt>Impact</dt>
+                  <dd>15% reduction in mean time to resolution</dd>
+                </div>
+                <div>
+                  <dt>Team enablement</dt>
+                  <dd>Playbooks and training for 7 regions</dd>
+                </div>
+              </dl>
+            </article>
+            <article class="glass-card" aria-labelledby="case-three">
+              <h3 id="case-three">Design ops insights</h3>
+              <p>
+                Delivered a design system portal with token management, governance, and usage
+                analytics out of the box.
+              </p>
+              <dl>
+                <div>
+                  <dt>Coverage</dt>
+                  <dd>Web, mobile, and native desktop platforms</dd>
+                </div>
+                <div>
+                  <dt>Outcome</dt>
+                  <dd>72% reduction in redundant component work</dd>
+                </div>
+              </dl>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="insights" class="section" aria-labelledby="insights-heading">
+        <div class="container insights">
+          <div class="insights-copy">
+            <p class="eyebrow">Insights</p>
+            <h2 id="insights-heading">What we are learning right now</h2>
+            <p>
+              We translate research into actionable guidance for product, engineering, and people
+              teams. Subscribe to our monthly insights to stay ahead.
+            </p>
+          </div>
+          <form class="glass-card newsletter" aria-labelledby="newsletter-heading">
+            <h3 id="newsletter-heading">Join the monthly insight drop</h3>
+            <p>Actionable frameworks from real transformation engagements.</p>
+            <label class="input-label" for="newsletter-email">Email address</label>
+            <input
+              id="newsletter-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              inputmode="email"
+              placeholder="you@example.com"
+              required
+            />
+            <button class="btn btn-primary" type="submit">Subscribe</button>
+            <p class="helper-text" id="newsletter-helper">
+              We send one email a month. Unsubscribe anytime.
+            </p>
+          </form>
+        </div>
+      </section>
+
+      <section id="contact" class="section" aria-labelledby="contact-heading">
+        <div class="container contact">
+          <div class="contact-copy">
+            <p class="eyebrow">Contact</p>
+            <h2 id="contact-heading">Let&rsquo;s build the next chapter together</h2>
+            <p>
+              Tell us about your goals, and we will craft a roadmap that fits your organisation.
+              We typically respond in one business day.
+            </p>
+          </div>
+          <form class="glass-card contact-form" aria-describedby="contact-heading">
+            <div class="form-group">
+              <label for="name">Full name</label>
+              <input id="name" name="name" type="text" autocomplete="name" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Work email</label>
+              <input id="email" name="email" type="email" autocomplete="work email" required />
+            </div>
+            <div class="form-group">
+              <label for="organisation">Organisation</label>
+              <input id="organisation" name="organisation" type="text" autocomplete="organization" />
+            </div>
+            <div class="form-group">
+              <label for="message">Project details</label>
+              <textarea id="message" name="message" rows="4" required></textarea>
+            </div>
+            <button class="btn btn-primary" type="submit">Request consultation</button>
+            <p class="form-footnote">
+              By submitting you agree to our privacy statement. We never share your information.
+            </p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <aside class="floating-cta" aria-labelledby="floating-cta-heading" role="region">
+      <div class="floating-cta__content">
+        <h2 id="floating-cta-heading">Need a design partner?</h2>
+        <p>Schedule a 25-minute alignment call to see if we are a fit.</p>
+        <a class="btn btn-primary" href="#contact">Book now</a>
+      </div>
+    </aside>
+
+    <footer class="site-footer" role="contentinfo">
+      <div class="container footer-layout">
+        <div class="footer-brand">
+          <a class="brand" href="#overview">Site for Work</a>
+          <p>Design systems, research, and enablement for inclusive enterprises.</p>
+        </div>
+        <nav aria-label="Footer">
+          <ul class="footer-nav">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#approach">Approach</a></li>
+            <li><a href="#case-studies">Case studies</a></li>
+            <li><a href="#insights">Insights</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <p class="footer-meta">© <span id="current-year"></span> Site for Work. All rights reserved.</p>
+      </div>
+    </footer>
+  </body>
+</html>
