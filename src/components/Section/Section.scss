@@ -1,0 +1,38 @@
+@use '../../styles/variables' as *;
+
+.section {
+  width: 100%;
+
+  &--padding-none {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  &--padding-sm {
+    padding: $spacing-md 0;
+  }
+
+  &--padding-md {
+    padding: $spacing-xl 0;
+  }
+
+  &--padding-lg {
+    padding: $spacing-2xl 0;
+  }
+
+  &--padding-xl {
+    padding: 4.5rem 0;
+  }
+
+  &--bg-default {
+    background: $color-background;
+  }
+
+  &--bg-surface {
+    background: $color-surface;
+  }
+
+  &--bg-transparent {
+    background: transparent;
+  }
+}

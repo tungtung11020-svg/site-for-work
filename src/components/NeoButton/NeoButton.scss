@@ -1,0 +1,68 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.neo-button {
+  @include neo-surface;
+  @include focus-outline;
+  @include interactive;
+  align-items: center;
+  border: none;
+  color: $color-text-primary;
+  cursor: pointer;
+  display: inline-flex;
+  font-family: $font-family-base;
+  font-weight: $font-weight-medium;
+  gap: $spacing-sm;
+  justify-content: center;
+  text-decoration: none;
+  position: relative;
+
+  &--full-width {
+    width: 100%;
+  }
+
+  &--sm {
+    padding: 0.5rem 1rem;
+    font-size: $font-size-sm;
+  }
+
+  &--md {
+    padding: 0.75rem 1.5rem;
+    font-size: $font-size-base;
+  }
+
+  &--lg {
+    padding: 1rem 2rem;
+    font-size: $font-size-lg;
+  }
+
+  &--primary {
+    background: linear-gradient(135deg, lighten($color-primary, 8%), darken($color-primary, 8%));
+    color: #fff;
+    box-shadow:
+      6px 6px 16px rgba($color-primary, 0.35),
+      -6px -6px 16px rgba(255, 255, 255, 0.65);
+
+    &:active {
+      box-shadow:
+        inset 4px 4px 12px rgba(0, 0, 0, 0.2),
+        inset -4px -4px 12px rgba(255, 255, 255, 0.6);
+    }
+  }
+
+  &--secondary {
+    background: linear-gradient(135deg, lighten($color-secondary, 12%), darken($color-secondary, 6%));
+    color: #fff;
+  }
+
+  &--ghost {
+    background: transparent;
+    color: $color-text-primary;
+    box-shadow: none;
+    border: 1px solid rgba($color-text-primary, 0.08);
+
+    &:hover {
+      background: rgba($color-text-primary, 0.05);
+    }
+  }
+}
