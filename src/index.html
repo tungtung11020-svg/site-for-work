@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Design Tokens Demo</title>
+    <link rel="stylesheet" href="styles/main.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero__content">
+        <h1>Design Token Showcase</h1>
+        <p>
+          Explore color palettes, typography scale, spacing values, and the custom grid system
+          defined in the SCSS tokens module.
+        </p>
+        <div class="hero__actions">
+          <button type="button">Primary action</button>
+          <a class="cta" href="#tokens">View tokens</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="page">
+      <section id="tokens" class="section">
+        <h2>Color Palette</h2>
+        <div class="grid grid-gap-md">
+          <div class="token-card grid-col-2 grid-col-md-3" style="--swatch: var(--color-primary);">
+            <span class="token-card__label">Primary</span>
+            <span class="token-card__value">--color-primary</span>
+          </div>
+          <div class="token-card grid-col-2 grid-col-md-3" style="--swatch: var(--color-secondary);">
+            <span class="token-card__label">Secondary</span>
+            <span class="token-card__value">--color-secondary</span>
+          </div>
+          <div class="token-card grid-col-2 grid-col-md-3" style="--swatch: var(--color-accent);">
+            <span class="token-card__label">Accent</span>
+            <span class="token-card__value">--color-accent</span>
+          </div>
+          <div class="token-card grid-col-2 grid-col-md-3" style="--swatch: var(--color-success);">
+            <span class="token-card__label">Success</span>
+            <span class="token-card__value">--color-success</span>
+          </div>
+          <div class="token-card grid-col-2 grid-col-md-3" style="--swatch: var(--color-warning);">
+            <span class="token-card__label">Warning</span>
+            <span class="token-card__value">--color-warning</span>
+          </div>
+          <div class="token-card grid-col-2 grid-col-md-3" style="--swatch: var(--color-error);">
+            <span class="token-card__label">Error</span>
+            <span class="token-card__value">--color-error</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Spacing Scale</h2>
+        <ul class="spacing-list">
+          <li style="--spacing: var(--spacing-1);">Spacing 1 — 4px</li>
+          <li style="--spacing: var(--spacing-2);">Spacing 2 — 8px</li>
+          <li style="--spacing: var(--spacing-3);">Spacing 3 — 12px</li>
+          <li style="--spacing: var(--spacing-4);">Spacing 4 — 16px</li>
+          <li style="--spacing: var(--spacing-6);">Spacing 6 — 24px</li>
+          <li style="--spacing: var(--spacing-8);">Spacing 8 — 32px</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>Typography Scale</h2>
+        <div class="type-scale">
+          <p class="type-scale__item" style="font-size: var(--font-size-xs);">Font size XS</p>
+          <p class="type-scale__item" style="font-size: var(--font-size-sm);">Font size SM</p>
+          <p class="type-scale__item" style="font-size: var(--font-size-base);">Font size Base</p>
+          <p class="type-scale__item" style="font-size: var(--font-size-lg);">Font size LG</p>
+          <p class="type-scale__item" style="font-size: var(--font-size-xl);">Font size XL</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Grid Layout</h2>
+        <div class="grid grid-gap-md">
+          <div class="grid-demo grid-col-4 grid-col-md-6">Span 4 / 6</div>
+          <div class="grid-demo grid-col-4 grid-col-md-6">Span 4 / 6</div>
+          <div class="grid-demo grid-col-2 grid-col-md-3">Span 2 / 3</div>
+          <div class="grid-demo grid-col-2 grid-col-md-3">Span 2 / 3</div>
+          <div class="grid-demo grid-col-2 grid-col-md-3">Span 2 / 3</div>
+          <div class="grid-demo grid-col-2 grid-col-md-3">Span 2 / 3</div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page__footer">
+      <p>Built with the SCSS design token system.</p>
+    </footer>
+  </body>
+</html>

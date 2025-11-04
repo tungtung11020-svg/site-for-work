@@ -1,0 +1,18 @@
+// =============================================================================
+// MAIN SCSS ENTRY POINT
+// =============================================================================
+// This is the main stylesheet that imports all design tokens, base styles,
+// and utilities. Import this file into your application to apply all styles.
+// =============================================================================
+
+// Design tokens (variables and constants)
+@use './tokens';
+
+// Global base styles and resets
+@use './base';
+
+// Grid system and layout utilities
+@use './grid';
+
+// Styles specific to the sample/demo page
+@use './demo';

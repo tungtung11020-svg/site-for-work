@@ -1,0 +1,26 @@
+{
+  "name": "project",
+  "version": "1.0.0",
+  "description": "my site for work",
+  "main": "index.js",
+  "scripts": {
+    "build:css": "sass src/styles/main.scss src/styles/main.css",
+    "watch:css": "sass --watch src/styles/main.scss src/styles/main.css",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tungtung11020-svg/site-for-work.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/tungtung11020-svg/site-for-work/issues"
+  },
+  "homepage": "https://github.com/tungtung11020-svg/site-for-work#readme",
+  "devDependencies": {
+    "sass": "^1.93.3"
+  }
+}
