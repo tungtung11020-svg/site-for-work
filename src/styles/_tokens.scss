@@ -1,0 +1,296 @@
+// =============================================================================
+// DESIGN TOKENS
+// =============================================================================
+// This file defines all design tokens for the project, including colors,
+// spacing, typography, shadows, and other visual properties.
+// These tokens are used throughout the application to maintain consistency.
+// =============================================================================
+
+// -----------------------------------------------------------------------------
+// COLOR PALETTE
+// -----------------------------------------------------------------------------
+// Base colors for the application theme
+
+$color-black: #000000;
+$color-white: #ffffff;
+$color-gray-900: #0a0a0a;
+$color-gray-800: #1a1a1a;
+$color-gray-700: #2a2a2a;
+$color-gray-600: #3a3a3a;
+$color-gray-500: #5a5a5a;
+$color-gray-400: #7a7a7a;
+$color-gray-300: #9a9a9a;
+$color-gray-200: #c0c0c0;
+$color-gray-100: #e0e0e0;
+
+// Accent colors
+$color-primary: #00ff88;
+$color-primary-dark: #00cc6a;
+$color-primary-light: #66ffbb;
+$color-secondary: #8800ff;
+$color-secondary-dark: #6600cc;
+$color-secondary-light: #aa66ff;
+$color-accent: #ff0088;
+$color-accent-dark: #cc006a;
+$color-accent-light: #ff66bb;
+
+// Semantic colors
+$color-success: #00ff88;
+$color-warning: #ffaa00;
+$color-error: #ff0044;
+$color-info: #00aaff;
+
+// Background colors
+$color-bg-primary: $color-black;
+$color-bg-secondary: $color-gray-900;
+$color-bg-tertiary: $color-gray-800;
+
+// Text colors
+$color-text-primary: $color-white;
+$color-text-secondary: $color-gray-200;
+$color-text-tertiary: $color-gray-400;
+$color-text-disabled: $color-gray-500;
+
+// Border colors
+$color-border-primary: $color-gray-700;
+$color-border-secondary: $color-gray-600;
+$color-border-focus: $color-primary;
+
+// -----------------------------------------------------------------------------
+// OPACITY LEVELS
+// -----------------------------------------------------------------------------
+// Standardized opacity values for various UI states
+
+$opacity-0: 0;
+$opacity-10: 0.1;
+$opacity-20: 0.2;
+$opacity-30: 0.3;
+$opacity-40: 0.4;
+$opacity-50: 0.5;
+$opacity-60: 0.6;
+$opacity-70: 0.7;
+$opacity-80: 0.8;
+$opacity-90: 0.9;
+$opacity-100: 1;
+
+// Semantic opacity values
+$opacity-disabled: $opacity-40;
+$opacity-hover: $opacity-80;
+$opacity-overlay: $opacity-60;
+
+// -----------------------------------------------------------------------------
+// BLUR RADII
+// -----------------------------------------------------------------------------
+// Blur values for glassmorphism and backdrop effects
+
+$blur-none: 0;
+$blur-xs: 4px;
+$blur-sm: 8px;
+$blur-md: 12px;
+$blur-lg: 16px;
+$blur-xl: 24px;
+$blur-2xl: 32px;
+$blur-3xl: 48px;
+
+// -----------------------------------------------------------------------------
+// SHADOW PRESETS (Double Neumorphic)
+// -----------------------------------------------------------------------------
+// Neumorphic shadows create a soft, embossed look with dual light/dark shadows
+
+// Neumorphic inset shadows (pressed/recessed effect)
+$shadow-neumorphic-inset-sm: 
+  inset 2px 2px 4px rgba(0, 0, 0, 0.4),
+  inset -2px -2px 4px rgba(255, 255, 255, 0.05);
+
+$shadow-neumorphic-inset-md: 
+  inset 4px 4px 8px rgba(0, 0, 0, 0.4),
+  inset -4px -4px 8px rgba(255, 255, 255, 0.05);
+
+$shadow-neumorphic-inset-lg: 
+  inset 6px 6px 12px rgba(0, 0, 0, 0.4),
+  inset -6px -6px 12px rgba(255, 255, 255, 0.05);
+
+// Neumorphic outset shadows (raised/embossed effect)
+$shadow-neumorphic-outset-sm: 
+  2px 2px 4px rgba(0, 0, 0, 0.5),
+  -2px -2px 4px rgba(255, 255, 255, 0.03);
+
+$shadow-neumorphic-outset-md: 
+  4px 4px 8px rgba(0, 0, 0, 0.5),
+  -4px -4px 8px rgba(255, 255, 255, 0.03);
+
+$shadow-neumorphic-outset-lg: 
+  6px 6px 12px rgba(0, 0, 0, 0.5),
+  -6px -6px 12px rgba(255, 255, 255, 0.03);
+
+$shadow-neumorphic-outset-xl: 
+  8px 8px 16px rgba(0, 0, 0, 0.5),
+  -8px -8px 16px rgba(255, 255, 255, 0.03);
+
+// Flat shadows (standard drop shadows)
+$shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+$shadow-md: 0 4px 6px rgba(0, 0, 0, 0.5);
+$shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.5);
+$shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.5);
+$shadow-2xl: 0 25px 50px rgba(0, 0, 0, 0.6);
+
+// Focus shadow
+$shadow-focus: 0 0 0 3px rgba($color-primary, 0.3);
+
+// -----------------------------------------------------------------------------
+// BORDER RADII
+// -----------------------------------------------------------------------------
+// Standardized border radius values for consistent rounded corners
+
+$radius-none: 0;
+$radius-xs: 2px;
+$radius-sm: 4px;
+$radius-md: 6px;
+$radius-lg: 8px;
+$radius-xl: 12px;
+$radius-2xl: 16px;
+$radius-3xl: 24px;
+$radius-full: 9999px;
+$radius-circle: 50%;
+
+// -----------------------------------------------------------------------------
+// SPACING SCALE
+// -----------------------------------------------------------------------------
+// Consistent spacing values for margin, padding, and gaps
+// Based on an 8px base unit for vertical rhythm
+
+$spacing-0: 0;
+$spacing-1: 4px;    // 0.25rem
+$spacing-2: 8px;    // 0.5rem
+$spacing-3: 12px;   // 0.75rem
+$spacing-4: 16px;   // 1rem
+$spacing-5: 20px;   // 1.25rem
+$spacing-6: 24px;   // 1.5rem
+$spacing-7: 28px;   // 1.75rem
+$spacing-8: 32px;   // 2rem
+$spacing-10: 40px;  // 2.5rem
+$spacing-12: 48px;  // 3rem
+$spacing-16: 64px;  // 4rem
+$spacing-20: 80px;  // 5rem
+$spacing-24: 96px;  // 6rem
+$spacing-32: 128px; // 8rem
+$spacing-40: 160px; // 10rem
+$spacing-48: 192px; // 12rem
+$spacing-56: 224px; // 14rem
+$spacing-64: 256px; // 16rem
+
+// -----------------------------------------------------------------------------
+// TYPOGRAPHY SCALE
+// -----------------------------------------------------------------------------
+// Font family definitions
+
+$font-family-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 
+                   'Helvetica Neue', Arial, sans-serif;
+$font-family-serif: Georgia, Cambria, 'Times New Roman', Times, serif;
+$font-family-mono: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', 
+                   Consolas, 'Courier New', monospace;
+
+// Font size scale
+$font-size-xs: 12px;    // 0.75rem
+$font-size-sm: 14px;    // 0.875rem
+$font-size-base: 16px;  // 1rem
+$font-size-lg: 18px;    // 1.125rem
+$font-size-xl: 20px;    // 1.25rem
+$font-size-2xl: 24px;   // 1.5rem
+$font-size-3xl: 30px;   // 1.875rem
+$font-size-4xl: 36px;   // 2.25rem
+$font-size-5xl: 48px;   // 3rem
+$font-size-6xl: 60px;   // 3.75rem
+$font-size-7xl: 72px;   // 4.5rem
+$font-size-8xl: 96px;   // 6rem
+$font-size-9xl: 128px;  // 8rem
+
+// Font weights
+$font-weight-thin: 100;
+$font-weight-extra-light: 200;
+$font-weight-light: 300;
+$font-weight-regular: 400;
+$font-weight-medium: 500;
+$font-weight-semi-bold: 600;
+$font-weight-bold: 700;
+$font-weight-extra-bold: 800;
+$font-weight-black: 900;
+
+// Line heights
+$line-height-none: 1;
+$line-height-tight: 1.25;
+$line-height-snug: 1.375;
+$line-height-normal: 1.5;
+$line-height-relaxed: 1.625;
+$line-height-loose: 2;
+
+// Letter spacing
+$letter-spacing-tighter: -0.05em;
+$letter-spacing-tight: -0.025em;
+$letter-spacing-normal: 0;
+$letter-spacing-wide: 0.025em;
+$letter-spacing-wider: 0.05em;
+$letter-spacing-widest: 0.1em;
+
+// -----------------------------------------------------------------------------
+// RESPONSIVE BREAKPOINTS
+// -----------------------------------------------------------------------------
+// Breakpoints for responsive design
+
+$breakpoint-xs: 320px;
+$breakpoint-sm: 640px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 1024px;
+$breakpoint-xl: 1280px;
+$breakpoint-2xl: 1536px;
+
+// -----------------------------------------------------------------------------
+// Z-INDEX SCALE
+// -----------------------------------------------------------------------------
+// Layering control for consistent stacking contexts
+
+$z-index-base: 0;
+$z-index-dropdown: 1000;
+$z-index-sticky: 1020;
+$z-index-fixed: 1030;
+$z-index-modal-backdrop: 1040;
+$z-index-modal: 1050;
+$z-index-popover: 1060;
+$z-index-tooltip: 1070;
+
+// -----------------------------------------------------------------------------
+// TRANSITIONS
+// -----------------------------------------------------------------------------
+// Animation duration and easing functions
+
+$transition-duration-fast: 150ms;
+$transition-duration-base: 250ms;
+$transition-duration-slow: 350ms;
+$transition-duration-slower: 500ms;
+
+$transition-easing-linear: linear;
+$transition-easing-ease: ease;
+$transition-easing-ease-in: ease-in;
+$transition-easing-ease-out: ease-out;
+$transition-easing-ease-in-out: ease-in-out;
+$transition-easing-cubic: cubic-bezier(0.4, 0, 0.2, 1);
+
+// Common transitions
+$transition-all: all $transition-duration-base $transition-easing-ease-in-out;
+$transition-colors: color $transition-duration-base $transition-easing-ease-in-out,
+                    background-color $transition-duration-base $transition-easing-ease-in-out,
+                    border-color $transition-duration-base $transition-easing-ease-in-out;
+$transition-opacity: opacity $transition-duration-base $transition-easing-ease-in-out;
+$transition-transform: transform $transition-duration-base $transition-easing-cubic;
+
+// -----------------------------------------------------------------------------
+// GRID CONFIGURATION
+// -----------------------------------------------------------------------------
+// Grid system settings
+
+$grid-columns-desktop: 12;
+$grid-columns-mobile: 4;
+$grid-gap-desktop: $spacing-6;
+$grid-gap-mobile: $spacing-4;
+$grid-container-max-width: 1440px;
+$grid-container-padding: $spacing-4;

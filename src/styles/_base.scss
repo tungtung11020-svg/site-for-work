@@ -1,0 +1,583 @@
+// =============================================================================
+// GLOBAL BASE STYLES
+// =============================================================================
+// This file establishes global styles, CSS resets, typography defaults,
+// CSS custom properties, and accessibility features.
+// =============================================================================
+
+@use './tokens' as *;
+
+// -----------------------------------------------------------------------------
+// CSS RESET
+// -----------------------------------------------------------------------------
+// Modern CSS reset for consistent cross-browser styling
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  min-height: 100vh;
+  line-height: $line-height-normal;
+  text-rendering: optimizeSpeed;
+}
+
+ul[role='list'],
+ol[role='list'] {
+  list-style: none;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+// -----------------------------------------------------------------------------
+// CSS CUSTOM PROPERTIES (CSS Variables)
+// -----------------------------------------------------------------------------
+// Define CSS variables for dynamic runtime usage
+
+:root {
+  color-scheme: dark;
+
+  // Colors
+  --color-black: #{$color-black};
+  --color-white: #{$color-white};
+  --color-gray-900: #{$color-gray-900};
+  --color-gray-800: #{$color-gray-800};
+  --color-gray-700: #{$color-gray-700};
+  --color-gray-600: #{$color-gray-600};
+  --color-gray-500: #{$color-gray-500};
+  --color-gray-400: #{$color-gray-400};
+  --color-gray-300: #{$color-gray-300};
+  --color-gray-200: #{$color-gray-200};
+  --color-gray-100: #{$color-gray-100};
+  --color-primary: #{$color-primary};
+  --color-primary-dark: #{$color-primary-dark};
+  --color-primary-light: #{$color-primary-light};
+  --color-secondary: #{$color-secondary};
+  --color-secondary-dark: #{$color-secondary-dark};
+  --color-secondary-light: #{$color-secondary-light};
+  --color-accent: #{$color-accent};
+  --color-accent-dark: #{$color-accent-dark};
+  --color-accent-light: #{$color-accent-light};
+  --color-success: #{$color-success};
+  --color-warning: #{$color-warning};
+  --color-error: #{$color-error};
+  --color-info: #{$color-info};
+  --color-bg-primary: #{$color-bg-primary};
+  --color-bg-secondary: #{$color-bg-secondary};
+  --color-bg-tertiary: #{$color-bg-tertiary};
+  --color-text-primary: #{$color-text-primary};
+  --color-text-secondary: #{$color-text-secondary};
+  --color-text-tertiary: #{$color-text-tertiary};
+  --color-text-disabled: #{$color-text-disabled};
+  --color-border-primary: #{$color-border-primary};
+  --color-border-secondary: #{$color-border-secondary};
+  --color-border-focus: #{$color-border-focus};
+
+  // Opacity
+  --opacity-0: #{$opacity-0};
+  --opacity-10: #{$opacity-10};
+  --opacity-20: #{$opacity-20};
+  --opacity-30: #{$opacity-30};
+  --opacity-40: #{$opacity-40};
+  --opacity-50: #{$opacity-50};
+  --opacity-60: #{$opacity-60};
+  --opacity-70: #{$opacity-70};
+  --opacity-80: #{$opacity-80};
+  --opacity-90: #{$opacity-90};
+  --opacity-100: #{$opacity-100};
+  --opacity-disabled: #{$opacity-disabled};
+  --opacity-hover: #{$opacity-hover};
+  --opacity-overlay: #{$opacity-overlay};
+
+  // Blur radii
+  --blur-none: #{$blur-none};
+  --blur-xs: #{$blur-xs};
+  --blur-sm: #{$blur-sm};
+  --blur-md: #{$blur-md};
+  --blur-lg: #{$blur-lg};
+  --blur-xl: #{$blur-xl};
+  --blur-2xl: #{$blur-2xl};
+  --blur-3xl: #{$blur-3xl};
+
+  // Shadows
+  --shadow-neumorphic-inset-sm: #{$shadow-neumorphic-inset-sm};
+  --shadow-neumorphic-inset-md: #{$shadow-neumorphic-inset-md};
+  --shadow-neumorphic-inset-lg: #{$shadow-neumorphic-inset-lg};
+  --shadow-neumorphic-outset-sm: #{$shadow-neumorphic-outset-sm};
+  --shadow-neumorphic-outset-md: #{$shadow-neumorphic-outset-md};
+  --shadow-neumorphic-outset-lg: #{$shadow-neumorphic-outset-lg};
+  --shadow-neumorphic-outset-xl: #{$shadow-neumorphic-outset-xl};
+  --shadow-sm: #{$shadow-sm};
+  --shadow-md: #{$shadow-md};
+  --shadow-lg: #{$shadow-lg};
+  --shadow-xl: #{$shadow-xl};
+  --shadow-2xl: #{$shadow-2xl};
+  --shadow-focus: #{$shadow-focus};
+
+  // Border radius
+  --radius-none: #{$radius-none};
+  --radius-xs: #{$radius-xs};
+  --radius-sm: #{$radius-sm};
+  --radius-md: #{$radius-md};
+  --radius-lg: #{$radius-lg};
+  --radius-xl: #{$radius-xl};
+  --radius-2xl: #{$radius-2xl};
+  --radius-3xl: #{$radius-3xl};
+  --radius-full: #{$radius-full};
+  --radius-circle: #{$radius-circle};
+
+  // Spacing
+  --spacing-0: #{$spacing-0};
+  --spacing-1: #{$spacing-1};
+  --spacing-2: #{$spacing-2};
+  --spacing-3: #{$spacing-3};
+  --spacing-4: #{$spacing-4};
+  --spacing-5: #{$spacing-5};
+  --spacing-6: #{$spacing-6};
+  --spacing-7: #{$spacing-7};
+  --spacing-8: #{$spacing-8};
+  --spacing-10: #{$spacing-10};
+  --spacing-12: #{$spacing-12};
+  --spacing-16: #{$spacing-16};
+  --spacing-20: #{$spacing-20};
+  --spacing-24: #{$spacing-24};
+  --spacing-32: #{$spacing-32};
+  --spacing-40: #{$spacing-40};
+  --spacing-48: #{$spacing-48};
+  --spacing-56: #{$spacing-56};
+  --spacing-64: #{$spacing-64};
+
+  // Typography
+  --font-family-sans: #{$font-family-sans};
+  --font-family-serif: #{$font-family-serif};
+  --font-family-mono: #{$font-family-mono};
+  --font-size-xs: #{$font-size-xs};
+  --font-size-sm: #{$font-size-sm};
+  --font-size-base: #{$font-size-base};
+  --font-size-lg: #{$font-size-lg};
+  --font-size-xl: #{$font-size-xl};
+  --font-size-2xl: #{$font-size-2xl};
+  --font-size-3xl: #{$font-size-3xl};
+  --font-size-4xl: #{$font-size-4xl};
+  --font-size-5xl: #{$font-size-5xl};
+  --font-size-6xl: #{$font-size-6xl};
+  --font-size-7xl: #{$font-size-7xl};
+  --font-size-8xl: #{$font-size-8xl};
+  --font-size-9xl: #{$font-size-9xl};
+  --font-weight-thin: #{$font-weight-thin};
+  --font-weight-extra-light: #{$font-weight-extra-light};
+  --font-weight-light: #{$font-weight-light};
+  --font-weight-regular: #{$font-weight-regular};
+  --font-weight-medium: #{$font-weight-medium};
+  --font-weight-semi-bold: #{$font-weight-semi-bold};
+  --font-weight-bold: #{$font-weight-bold};
+  --font-weight-extra-bold: #{$font-weight-extra-bold};
+  --font-weight-black: #{$font-weight-black};
+  --line-height-none: #{$line-height-none};
+  --line-height-tight: #{$line-height-tight};
+  --line-height-snug: #{$line-height-snug};
+  --line-height-normal: #{$line-height-normal};
+  --line-height-relaxed: #{$line-height-relaxed};
+  --line-height-loose: #{$line-height-loose};
+  --letter-spacing-tighter: #{$letter-spacing-tighter};
+  --letter-spacing-tight: #{$letter-spacing-tight};
+  --letter-spacing-normal: #{$letter-spacing-normal};
+  --letter-spacing-wide: #{$letter-spacing-wide};
+  --letter-spacing-wider: #{$letter-spacing-wider};
+  --letter-spacing-widest: #{$letter-spacing-widest};
+
+  // Transitions
+  --transition-duration-fast: #{$transition-duration-fast};
+  --transition-duration-base: #{$transition-duration-base};
+  --transition-duration-slow: #{$transition-duration-slow};
+  --transition-duration-slower: #{$transition-duration-slower};
+  --transition-easing-linear: #{$transition-easing-linear};
+  --transition-easing-ease: #{$transition-easing-ease};
+  --transition-easing-ease-in: #{$transition-easing-ease-in};
+  --transition-easing-ease-out: #{$transition-easing-ease-out};
+  --transition-easing-ease-in-out: #{$transition-easing-ease-in-out};
+  --transition-easing-cubic: #{$transition-easing-cubic};
+  --transition-all: #{$transition-all};
+  --transition-colors: #{$transition-colors};
+  --transition-opacity: #{$transition-opacity};
+  --transition-transform: #{$transition-transform};
+
+  // Breakpoints
+  --breakpoint-xs: #{$breakpoint-xs};
+  --breakpoint-sm: #{$breakpoint-sm};
+  --breakpoint-md: #{$breakpoint-md};
+  --breakpoint-lg: #{$breakpoint-lg};
+  --breakpoint-xl: #{$breakpoint-xl};
+  --breakpoint-2xl: #{$breakpoint-2xl};
+
+  // Grid defaults
+  --grid-columns-mobile: #{$grid-columns-mobile};
+  --grid-columns-desktop: #{$grid-columns-desktop};
+  --grid-gap-mobile: #{$grid-gap-mobile};
+  --grid-gap-desktop: #{$grid-gap-desktop};
+  --grid-container-max-width: #{$grid-container-max-width};
+  --grid-container-padding: #{$grid-container-padding};
+
+  // Z-index scale
+  --z-index-base: #{$z-index-base};
+  --z-index-dropdown: #{$z-index-dropdown};
+  --z-index-sticky: #{$z-index-sticky};
+  --z-index-fixed: #{$z-index-fixed};
+  --z-index-modal-backdrop: #{$z-index-modal-backdrop};
+  --z-index-modal: #{$z-index-modal};
+  --z-index-popover: #{$z-index-popover};
+  --z-index-tooltip: #{$z-index-tooltip};
+}
+
+// -----------------------------------------------------------------------------
+// BODY STYLES
+// -----------------------------------------------------------------------------
+// Global body styles with dark theme
+
+body {
+  background: $color-bg-primary;
+  color: $color-text-primary;
+  font-family: $font-family-sans;
+  font-size: $font-size-base;
+  font-weight: $font-weight-regular;
+  line-height: $line-height-normal;
+}
+
+// -----------------------------------------------------------------------------
+// TYPOGRAPHY DEFAULTS
+// -----------------------------------------------------------------------------
+// Base typography styles for headings and text elements
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: $font-weight-bold;
+  line-height: $line-height-tight;
+  color: $color-text-primary;
+  margin-bottom: $spacing-4;
+}
+
+h1 {
+  font-size: $font-size-5xl;
+  letter-spacing: $letter-spacing-tight;
+
+  @media (max-width: $breakpoint-md) {
+    font-size: $font-size-4xl;
+  }
+}
+
+h2 {
+  font-size: $font-size-4xl;
+  letter-spacing: $letter-spacing-tight;
+
+  @media (max-width: $breakpoint-md) {
+    font-size: $font-size-3xl;
+  }
+}
+
+h3 {
+  font-size: $font-size-3xl;
+
+  @media (max-width: $breakpoint-md) {
+    font-size: $font-size-2xl;
+  }
+}
+
+h4 {
+  font-size: $font-size-2xl;
+
+  @media (max-width: $breakpoint-md) {
+    font-size: $font-size-xl;
+  }
+}
+
+h5 {
+  font-size: $font-size-xl;
+
+  @media (max-width: $breakpoint-md) {
+    font-size: $font-size-lg;
+  }
+}
+
+h6 {
+  font-size: $font-size-lg;
+
+  @media (max-width: $breakpoint-md) {
+    font-size: $font-size-base;
+  }
+}
+
+p {
+  margin-bottom: $spacing-4;
+  color: $color-text-secondary;
+}
+
+small {
+  font-size: $font-size-sm;
+}
+
+strong,
+b {
+  font-weight: $font-weight-bold;
+}
+
+em,
+i {
+  font-style: italic;
+}
+
+code {
+  font-family: $font-family-mono;
+  font-size: $font-size-sm;
+  padding: $spacing-1 $spacing-2;
+  background: $color-bg-tertiary;
+  border-radius: $radius-sm;
+  color: $color-primary;
+}
+
+pre {
+  font-family: $font-family-mono;
+  font-size: $font-size-sm;
+  padding: $spacing-4;
+  background: $color-bg-tertiary;
+  border-radius: $radius-md;
+  overflow-x: auto;
+  margin-bottom: $spacing-4;
+
+  code {
+    padding: 0;
+    background: none;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// LINK STYLES
+// -----------------------------------------------------------------------------
+// Base styles for anchor elements
+
+a {
+  color: $color-primary;
+  text-decoration: none;
+  transition: $transition-colors;
+  cursor: pointer;
+
+  &:hover {
+    color: $color-primary-light;
+  }
+
+  &:active {
+    color: $color-primary-dark;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-border-focus;
+    outline-offset: 2px;
+    border-radius: $radius-xs;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// BUTTON STYLES
+// -----------------------------------------------------------------------------
+// Base button styling for consistency
+
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: $font-family-sans;
+  font-size: $font-size-base;
+  font-weight: $font-weight-medium;
+  line-height: $line-height-none;
+  padding: $spacing-3 $spacing-6;
+  border-radius: $radius-md;
+  border: 1px solid transparent;
+  background: $color-primary;
+  color: $color-black;
+  cursor: pointer;
+  transition: $transition-all;
+  user-select: none;
+
+  &:hover:not(:disabled) {
+    background: $color-primary-light;
+    transform: translateY(-1px);
+    box-shadow: $shadow-neumorphic-outset-md;
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+    box-shadow: $shadow-neumorphic-inset-sm;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-border-focus;
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    opacity: $opacity-disabled;
+    cursor: not-allowed;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// FORM ELEMENT STYLES
+// -----------------------------------------------------------------------------
+// Base styles for form inputs
+
+input[type='text'],
+input[type='email'],
+input[type='password'],
+input[type='search'],
+input[type='number'],
+input[type='tel'],
+input[type='url'],
+textarea,
+select {
+  width: 100%;
+  padding: $spacing-3 $spacing-4;
+  font-size: $font-size-base;
+  color: $color-text-primary;
+  background: $color-bg-secondary;
+  border: 1px solid $color-border-primary;
+  border-radius: $radius-md;
+  transition: $transition-all;
+
+  &:hover {
+    border-color: $color-border-secondary;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: $color-border-focus;
+    box-shadow: $shadow-focus;
+  }
+
+  &::placeholder {
+    color: $color-text-disabled;
+  }
+
+  &:disabled {
+    opacity: $opacity-disabled;
+    cursor: not-allowed;
+  }
+}
+
+textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+// -----------------------------------------------------------------------------
+// ACCESSIBILITY: REDUCED MOTION
+// -----------------------------------------------------------------------------
+// Respect user's reduced motion preferences
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// FOCUS VISIBLE STYLES
+// -----------------------------------------------------------------------------
+// Enhanced focus indicators for keyboard navigation
+
+:focus-visible {
+  outline: 2px solid $color-border-focus;
+  outline-offset: 2px;
+}
+
+// -----------------------------------------------------------------------------
+// SELECTION STYLES
+// -----------------------------------------------------------------------------
+// Custom text selection colors
+
+::selection {
+  background: $color-primary;
+  color: $color-black;
+}
+
+::-moz-selection {
+  background: $color-primary;
+  color: $color-black;
+}
+
+// -----------------------------------------------------------------------------
+// SCROLLBAR STYLES
+// -----------------------------------------------------------------------------
+// Custom scrollbar for webkit browsers
+
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: $color-bg-secondary;
+}
+
+::-webkit-scrollbar-thumb {
+  background: $color-gray-600;
+  border-radius: $radius-full;
+  border: 2px solid $color-bg-secondary;
+
+  &:hover {
+    background: $color-gray-500;
+  }
+}

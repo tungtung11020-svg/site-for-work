@@ -1,0 +1,226 @@
+// =============================================================================
+// DEMO PAGE STYLES
+// =============================================================================
+// Custom styles for the sample demonstration page showcasing design tokens
+// =============================================================================
+
+@use './tokens' as *;
+
+// -----------------------------------------------------------------------------
+// HERO SECTION
+// -----------------------------------------------------------------------------
+
+.hero {
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-8 $spacing-4;
+  background: $color-bg-secondary;
+  text-align: center;
+  border-bottom: 1px solid $color-border-primary;
+}
+
+.hero__content {
+  max-width: 800px;
+  margin: 0 auto;
+
+  h1 {
+    font-size: $font-size-6xl;
+    margin-bottom: $spacing-6;
+    background: linear-gradient(135deg, $color-primary, $color-secondary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+
+    @media (max-width: $breakpoint-md) {
+      font-size: $font-size-4xl;
+    }
+  }
+
+  p {
+    font-size: $font-size-xl;
+    color: $color-text-secondary;
+    margin-bottom: $spacing-8;
+    line-height: $line-height-relaxed;
+
+    @media (max-width: $breakpoint-md) {
+      font-size: $font-size-lg;
+    }
+  }
+}
+
+.hero__actions {
+  display: flex;
+  gap: $spacing-4;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-3 $spacing-6;
+  border-radius: $radius-md;
+  border: 2px solid $color-primary;
+  color: $color-primary;
+  font-weight: $font-weight-medium;
+  transition: $transition-all;
+
+  &:hover {
+    background: rgba($color-primary, 0.1);
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+// -----------------------------------------------------------------------------
+// PAGE LAYOUT
+// -----------------------------------------------------------------------------
+
+.page {
+  max-width: $grid-container-max-width;
+  margin: 0 auto;
+  padding: $spacing-12 $spacing-4;
+}
+
+.section {
+  margin-bottom: $spacing-20;
+
+  h2 {
+    margin-bottom: $spacing-8;
+    font-size: $font-size-3xl;
+    padding-bottom: $spacing-4;
+    border-bottom: 2px solid $color-border-primary;
+  }
+}
+
+.page__footer {
+  padding: $spacing-8 $spacing-4;
+  text-align: center;
+  border-top: 1px solid $color-border-primary;
+  background: $color-bg-secondary;
+
+  p {
+    color: $color-text-tertiary;
+    margin: 0;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// TOKEN CARD
+// -----------------------------------------------------------------------------
+
+.token-card {
+  position: relative;
+  padding: $spacing-6;
+  background: $color-bg-secondary;
+  border: 1px solid $color-border-primary;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-neumorphic-outset-sm;
+  transition: $transition-all;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: var(--swatch);
+    opacity: 0.8;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $shadow-neumorphic-outset-md;
+    border-color: $color-border-secondary;
+  }
+}
+
+.token-card__label {
+  position: relative;
+  display: block;
+  margin-top: 48px;
+  margin-bottom: $spacing-2;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semi-bold;
+  color: $color-text-primary;
+}
+
+.token-card__value {
+  position: relative;
+  display: block;
+  font-size: $font-size-sm;
+  font-family: $font-family-mono;
+  color: $color-text-tertiary;
+}
+
+// -----------------------------------------------------------------------------
+// SPACING LIST
+// -----------------------------------------------------------------------------
+
+.spacing-list {
+  list-style: none;
+  padding: 0;
+
+  li {
+    margin-bottom: $spacing-4;
+    padding: $spacing-3;
+    background: $color-bg-secondary;
+    border-left: 4px solid $color-primary;
+    border-radius: $radius-sm;
+    font-family: $font-family-mono;
+    font-size: $font-size-sm;
+    display: flex;
+    align-items: center;
+
+    &::before {
+      content: '';
+      display: inline-block;
+      width: var(--spacing);
+      height: 16px;
+      background: $color-primary;
+      border-radius: $radius-xs;
+      margin-right: $spacing-4;
+    }
+  }
+}
+
+// -----------------------------------------------------------------------------
+// TYPE SCALE
+// -----------------------------------------------------------------------------
+
+.type-scale {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-4;
+}
+
+.type-scale__item {
+  padding: $spacing-4;
+  background: $color-bg-secondary;
+  border-radius: $radius-md;
+  color: $color-text-primary;
+  margin: 0;
+}
+
+// -----------------------------------------------------------------------------
+// GRID DEMO
+// -----------------------------------------------------------------------------
+
+.grid-demo {
+  padding: $spacing-6;
+  background: $color-bg-secondary;
+  border: 2px dashed $color-border-primary;
+  border-radius: $radius-md;
+  text-align: center;
+  color: $color-text-secondary;
+  font-weight: $font-weight-medium;
+  font-size: $font-size-sm;
+}
